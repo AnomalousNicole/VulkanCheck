@@ -72,6 +72,7 @@ It publishes `publish\VulkanCheck.exe`: one 32-bit native exe (Native AOT), abou
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.3 | 30 November 2026 | Readable error messages again when the check fails unexpectedly (exit code 2) |
 | 1.2 | 30 November 2026 | Its own repository. .NET 11 with Native AOT (no .NET needed). The version shows in the file's properties |
 | 1.1 | 4 October 2026 | Checks everything DXVK 2.7.1 needs (`maintenance5`, `pipeline_library`, `swapchain`, `robustBufferAccess`, push constants) |
 | 1.0 | 14 September 2026 | First version, in the Battlefield 1942 installers (.NET Framework 4, no version in the file) |
