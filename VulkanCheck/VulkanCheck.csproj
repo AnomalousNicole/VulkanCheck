@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- VulkanCheck: a console program that tells whether this PC can run DXVK 2.7.1. It is published with Native AOT
+       as one 32-bit exe that needs no .NET installed, because the BF1942 installers run it on PCs that may have none.
+       32-bit on purpose: BF1942 is 32-bit, so the 32-bit Vulkan loader (SysWOW64\vulkan-1.dll) is the one DXVK uses.
+
+       Version: raise <Version> with every change. It shows in the exe's Properties (Details) in File Explorer, and
+       BF1942 Options replaces an older VulkanCheck.exe in a game folder only when this version is higher.
+       build.ps1 -Release refuses a version that isn't higher than the latest GitHub release. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <RuntimeIdentifier>win-x86</RuntimeIdentifier>
+    <PlatformTarget>x86</PlatformTarget>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <Version>1.2.0</Version>
+    <FileVersion>1.2.0.0</FileVersion>
+    <InformationalVersion>1.2</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyTitle>VulkanCheck - checks whether this PC can run DXVK 2.7.1</AssemblyTitle>
+    <Product>VulkanCheck</Product>
+    <Company>Nicole @ MoonGamers</Company>
+    <Copyright>Copyright (c) 2026 Nicole @ MoonGamers</Copyright>
+
+    <!-- One small native exe: no .NET runtime needed, nothing else next to it -->
+    <PublishAot>true</PublishAot>
+    <SelfContained>true</SelfContained>
+    <OptimizationPreference>Size</OptimizationPreference>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <StackTraceSupport>false</StackTraceSupport>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+</Project>
