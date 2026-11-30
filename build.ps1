@@ -65,9 +65,11 @@ Write-Host "    publish\VulkanCheck.exe $fileVersion, $([Math]::Round($bytes.Len
 
 if ($Release) {
     $notes = @"
-VulkanCheck $tag - tells whether this PC can run DXVK 2.7.1. 32-bit, needs no .NET installed.
+VulkanCheck $tag - tells whether this PC can run DXVK 3.2, and with --dxvk2 whether it can run DXVK 2.7.1 instead. 32-bit, needs no .NET installed.
 
-Exit code 0 = DXVK 2.7.1 supported, 1 = not supported (use dgVoodoo2), 2 = the check failed.
+Exit code 0 = DXVK 3.2 supported, 1 = not supported (use dgVoodoo2), 2 = the check failed.
+With --dxvk2 also 10 = DXVK 3.2 not supported, but DXVK 2.7.1 is. Without --dxvk2 such a PC gives 1.
+Treat any other exit code as a failed check.
 
 SHA-256 of VulkanCheck.exe: ``$hash``
 "@
